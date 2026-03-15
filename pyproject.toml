@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hanaflow"
+version = "0.1.1"
+description = "Upload datasets to SAP HANA, auto-generate REST APIs and query with LLM"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Indranil Bakshi", email = "officialindranilbakshi@gmail.com"}
+]
+keywords = [
+    "SAP HANA", "machine learning", "data upload",
+    "CLI", "REST API", "LLM", "hdbcli"
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Database",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "typer[all]>=0.12",
+    "hdbcli>=2.19",
+    "pandas>=2.0",
+    "openpyxl>=3.1",
+    "pyarrow>=14.0",
+    "fastapi>=0.111",
+    "uvicorn[standard]>=0.29",
+    "pyngrok>=7.0",
+    "python-dotenv>=1.0",
+    "openai>=1.30",
+    "rich>=13.0",
+    "tabulate>=0.9",
+    "langchain>=0.2",
+    "langchain-google-genai>=1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/your-username/hanaflow"
+Repository = "https://github.com/your-username/hanaflow"
+
+[project.scripts]
+hanaflow = "hanaflow.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["hanaflow*"]
